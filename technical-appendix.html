@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Technical Appendix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Plain-language guide to using the Trial Benefit Cost Decision Aid, including worked examples and data preparation tips." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="appendix">
+  <header class="appendix-header">
+    <div class="branding">
+      <img class="brand-logo" src="logo.png" alt="Project logo" />
+      <div class="title-group">
+        <h1>Technical appendix</h1>
+        <p class="muted">A practical guide for trial and demonstration datasets.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="appendix-main">
+    <section class="card">
+      <h2>What this tool does</h2>
+      <p>
+        The tool compares one or more trial treatments against a nominated control. It uses yield and cost data to calculate
+        benefits, costs and net profit over time per hectare. It also produces charts, a treatment leaderboard and exports
+        that can be used in extension and reporting.
+      </p>
+      <p>
+        If your dataset is imperfect, the tool can still provide an indicative summary. It will clearly label indicative results
+        and show what needs to be improved for a complete analysis.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Workflow</h2>
+      <ol class="numbered">
+        <li>Download the template.</li>
+        <li>Fill your trial data in the template. Keep treatment labels consistent across replicates.</li>
+        <li>Validate the file locally in the tool to check columns and common issues.</li>
+        <li>Upload the file. Review the preview panel to confirm what the tool detected.</li>
+        <li>Check the control selection. Confirm the reference control if more than one is available.</li>
+        <li>Run analysis to update the leaderboard, tables and charts.</li>
+        <li>Export a cleaned dataset and a report for your records.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Minimum dataset requirements</h2>
+      <p>
+        To run the core comparison you need at least one control row and at least one treatment row. You also need the core yield and cost fields that the tool uses.
+        Optional columns can be empty and do not need to be removed.
+      </p>
+      <div class="callout">
+        <h3>Required fields</h3>
+        <ul class="clean-list">
+          <li><strong>amendment_name</strong>: the treatment label used for grouping replicates.</li>
+          <li><strong>practice_change_code</strong>: write <strong>control</strong> for control rows.</li>
+          <li><strong>yield_t_ha</strong>: yield in tonnes per hectare.</li>
+          <li>Cost information as either a single total cost column (if your data has one) or multiple numeric cost item columns.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Worked example</h2>
+      <p>
+        Imagine a simple replicated trial with one control and one treatment. The control yield averages 2.0 t/ha and the treatment averages 2.3 t/ha.
+        Grain price is $500/t. The time horizon is 10 years and the yield benefit is assumed to last for 10 years. Discount rate is 5 percent.
+      </p>
+      <p>
+        The yield difference is 0.3 t/ha. The annual gross benefit is 0.3 × $500 = $150/ha per year. The tool discounts that stream over time to produce
+        present value benefits.
+      </p>
+      <p>
+        If the treatment has extra costs, those are discounted over the full horizon. Net profit over time per hectare is present value benefits minus present value costs.
+        The treatment leaderboard ranks treatments by this net profit value when cost data is available. When costs are not available, the tool will show an indicative ranking based on yields and benefits.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>How each tab works</h2>
+      <h3>Home</h3>
+      <p>
+        Explains the purpose of the tool and the minimum requirements. It also sets expectations about data quality and shows the standard workflow.
+      </p>
+
+      <h3>Data and upload</h3>
+      <p>
+        Download templates, validate your file before upload, and upload your data. After upload, the preview panel shows detected columns, row counts, treatments and control rows.
+        It also lists issues and practical fixes.
+      </p>
+
+      <h3>Results</h3>
+      <p>
+        Click Run analysis to calculate results with your current settings. The treatment leaderboard shows ranked treatments and differences versus the control.
+        Replicates are aggregated. Multiple rows per treatment are averaged, and the tool compares the average treatment to the average control.
+      </p>
+
+      <h3>Charts</h3>
+      <p>
+        Charts provide a quick view of net profit difference and the balance of benefits and costs. Use these for presentations and reporting.
+      </p>
+
+      <h3>Exports</h3>
+      <p>
+        Download a cleaned dataset that matches what the tool used, plus summary tables and a report. The exports include an audit trail such as file name, timestamp, row count and tool version.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Using AI to make the workflow easier</h2>
+      <p>
+        The tool includes an AI-ready prompt in the Exports tab. It is designed to help you turn results into a short, plain-language summary for growers, advisers and reports.
+        The prompt is based on your uploaded results and settings.
+      </p>
+      <p>
+        Recommended approach:
+      </p>
+      <ol class="numbered">
+        <li>Run analysis and review the leaderboard and charts.</li>
+        <li>Open the AI prompt in ChatGPT or Copilot from the Exports tab. The prompt is copied to your clipboard for quick paste.</li>
+        <li>Edit the draft to match your local context and add any agronomic notes that sit outside the economics.</li>
+      </ol>
+      <div class="callout">
+        <h3>Good questions to ask AI</h3>
+        <ul class="clean-list">
+          <li>Write a two paragraph summary for a grower group meeting, using the top three ranked treatments.</li>
+          <li>Explain what drives the ranking in simple terms, focusing on yield change and costs.</li>
+          <li>List three data checks to confirm the result is credible for this trial.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Data preparation tips</h2>
+      <ul class="clean-list">
+        <li>Keep one header row only. Avoid merged headers.</li>
+        <li>Use consistent treatment labels across replicates.</li>
+        <li>Use numbers only in numeric columns. Remove commas from numbers.</li>
+        <li>Check units. Yield should be tonnes per hectare. Costs should be dollars per hectare.</li>
+        <li>Mark control rows clearly using practice_change_code = control.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Support</h2>
+      <p class="muted">
+        This appendix explains how the tool works at a practical level. For questions about a specific dataset, export the cleaned data from the tool and confirm the values match your source file.
+      </p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Project logo" class="footer-logo" />
+        <div>
+          <div class="footer-title">Soil CRC Extension Packages</div>
+          <div class="small muted">Trial Benefit Cost Decision Aid</div>
+        </div>
+      </div>
+      <div class="footer-partners" aria-label="Partner logos">
+        <img src="partner1.png" alt="Partner logo" class="partner-logo" />
+        <img src="partner2.png" alt="Partner logo" class="partner-logo" />
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
